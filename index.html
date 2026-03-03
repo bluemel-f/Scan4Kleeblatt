@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#0b1220"/>
+<link rel="manifest" href="manifest.json"> 
+<title>Scan4Kleeblatt – Barcode Checker</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="container">
+    <h1>Scan4Kleeblatt <span class="badge" id="badgeCounts">0 in Liste • 0 gescannt</span></h1>
+
+    <div class="card">
+      <div class="controls" style="gap:12px">
+        <input type="file" id="csvInput" accept=".csv"/>
+        <button id="btnStart" class="primary" disabled>Kamera starten</button>
+        <button id="btnStop" disabled>Kamera stoppen</button>
+        <button id="btnExport" disabled>Scans exportieren</button>
+        <input type="file" id="importScans" accept=".csv" style="display:none"/>
+        <button id="btnImport">Scans importieren</button>
+        <label class="toggle"><input type="checkbox" id="restrictList" checked/> nur Liste zulassen</label>
+        <label class="toggle"><input type="checkbox" id="beep" checked/> Ton/Vibration</label>
+      </div>
+      <div style="margin-top:8px;color:#7a8aa0">CSV-Format: eine Spalte, pro Zeile ein Barcode. Beispiel: <a class="link" href="sample_barcodes.csv">sample_barcodes.csv</a></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <video id="video" playsinline></video>
+        <div id="status" class="status warn">Noch kein Scan</div>
+        <div class="controls">
+          <input type="text" id="manual" placeholder="Manuelle Eingabe oder Einfügen (Enter)"/>
+          <button id="btnManual">Prüfen</button>
+        </div>
+      </div>
+      <div class="card">
+        <table class="table" id="logTable">
+          <thead>
+            <tr><th>Zeit</th><th>Barcode</th><th>Status</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="supportMsg" class="footer">Prüfe Geräte-Unterstützung…</div>
+    </div>
+
+    <div class="footer">Lokal & offline · Keine Datenübertragung · © 2026 · <span id="appVersion"></span></div>
+  </div>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(console.error);
+    });
+  }
+</script>
+<script src="script.js"></script>
+</body>
+</html>
